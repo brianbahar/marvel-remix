@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marvel Remix — Marcador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #C10000;
+  --gold: #FFD700;
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface2: #f2f2f2;
+  --border: rgba(0,0,0,0.12);
+  --border2: rgba(0,0,0,0.2);
+  --text: #111111;
+  --text2: #555555;
+  --text3: #888888;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151515;
+    --surface: #1e1e1e;
+    --surface2: #2a2a2a;
+    --border: rgba(255,255,255,0.1);
+    --border2: rgba(255,255,255,0.2);
+    --text: #f0f0f0;
+    --text2: #aaaaaa;
+    --text3: #666666;
+  }
+}
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 3rem;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* ── Header ── */
+.logo-bar {
+  background: var(--red);
+  padding: 12px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo-marvel {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  border: 2.5px solid #fff;
+  padding: 1px 9px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.logo-remix {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.logo-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+/* ── Panels ── */
+.panel {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.section {
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+/* ── Inputs & Buttons ── */
+input[type=text], input[type=number] {
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type=text]:focus, input[type=number]:focus {
+  border-color: var(--red);
+}
+input[type=number] {
+  -moz-appearance: textfield;
+  width: 48px;
+  text-align: center;
+  padding: 6px 4px;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s;
+}
+.btn:hover { background: var(--surface2); }
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.primary:hover { background: #a00000; }
+.btn.gold { background: var(--gold); color: #222; border-color: var(--gold); }
+.btn.gold:hover { background: #e6c200; }
+.btn.danger { color: var(--red); border-color: transparent; }
+
+/* ── Player tags ── */
+.player-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.player-tag {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  border-radius: 99px;
+  padding: 4px 10px 4px 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.player-tag .remove {
+  cursor: pointer;
+  color: var(--red);
+  font-size: 16px;
+  line-height: 1;
+  margin-top: -1px;
+}
+
+/* ── Score table ── */
+.scoretable-wrap { overflow-x: auto; }
+table.scoretable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+  min-width: 320px;
+}
+table.scoretable th {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 6px 2px;
+  color: var(--text2);
+  border-bottom: 0.5px solid var(--border);
+  background: var(--surface2);
+}
+table.scoretable th.th-player { text-align: left; padding-left: 8px; width: 80px; }
+table.scoretable th.th-card { width: 46px; }
+table.scoretable th.th-total { width: 52px; }
+
+table.scoretable td {
+  text-align: center;
+  padding: 5px 2px;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: middle;
+}
+table.scoretable td.td-player {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding-left: 8px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+table.scoretable tfoot tr td {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--surface2);
+  border-top: 2px solid var(--border2);
+  color: var(--text);
+  padding: 7px 2px;
+}
+table.scoretable tfoot tr td.td-player {
+  color: var(--red);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.total-val { color: var(--text); }
+.total-val.leader { color: var(--red); font-size: 16px; }
+.total-val.zero { color: var(--text3); }
+
+/* ── Flags ── */
+.flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.flag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.flag-ok { background: #e8f5e9; color: #2e7d32; }
+.flag-warn { background: #fff3e0; color: #bf6f00; }
+.flag-zero { background: #ffebee; color: #c62828; }
+
+/* ── Winner banner ── */
+.winner-banner {
+  background: var(--red);
+  color: var(--gold);
+  font-family: 'Oswald', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ── History ── */
+.history-item {
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.history-winner {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 2px;
+}
+.history-meta { font-size: 12px; color: var(--text2); }
+
+.empty-msg { font-size: 13px; color: var(--text3); text-align: center; padding: 12px 0; }
+.rule-note { font-size: 11px; color: var(--text3); margin-top: 8px; line-height: 1.5; font-style: italic; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .logo-marvel { font-size: 20px; }
+  .logo-remix { font-size: 17px; }
+  table.scoretable th.th-player { width: 68px; }
+  table.scoretable th.th-card { width: 40px; }
+  input[type=number] { width: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="logo-bar">
+    <span class="logo-marvel">MARVEL</span>
+    <span class="logo-remix">ReMix</span>
+    <span class="logo-sub">Marcador</span>
+  </div>
+
+  <!-- Setup -->
+  <div class="panel" id="setup-panel">
+    <div class="section">
+      <div class="section-title">Jugadores</div>
+      <div class="row">
+        <input type="text" id="player-input" placeholder="Nombre del jugador" maxlength="18" style="flex:1;" />
+        <button class="btn primary" onclick="addPlayer()">Agregar</button>
+      </div>
+      <div class="player-tags" id="player-tags"></div>
+      <p class="rule-note">Mínimo 2 jugadores · Máximo 6</p>
+    </div>
+    <div class="section">
+      <button class="btn primary" onclick="startGame()" id="start-btn" disabled style="width:100%;padding:10px;">
+        Comenzar partida
+      </button>
+    </div>
+  </div>
+
+  <!-- Score -->
+  <div class="panel" id="score-panel" style="display:none;">
+    <div class="section">
+      <div class="row-between">
+        <div class="section-title" style="margin-bottom:0;">Partida <span id="round-label">1</span></div>
+        <button class="btn danger" onclick="backToSetup()">← Jugadores</button>
+      </div>
+      <div class="scoretable-wrap">
+        <table class="scoretable">
+          <thead><tr id="thead-row"></tr></thead>
+          <tbody id="tbody"></tbody>
+          <tfoot><tr id="tfoot-row"></tr></tfoot>
+        </table>
+      </div>
+      <div class="flags" id="flags"></div>
+      <p class="rule-note">Necesitás al menos 1 VILLANO y 1 HÉROE o ALIADO. Sin eso, tu puntaje es cero.</p>
+    </div>
+    <div class="section">
+      <div class="row" style="flex-wrap:wrap;">
+        <button class="btn gold" onclick="saveRound()">Guardar partida</button>
+        <button class="btn" onclick="resetScores()">Reiniciar puntajes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner -->
+  <div id="winner-area"></div>
+
+  <!-- History -->
+  <div class="panel" id="history-panel">
+    <div class="section">
+      <div class="row-between">
+        <div class="section-title" style="margin-bottom:0;">Historial</div>
+        <button class="btn danger" id="clear-btn" onclick="clearHistory()" style="display:none;">Borrar todo</button>
+      </div>
+      <div id="history-list"><p class="empty-msg">Todavía no hay partidas guardadas.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const CARDS = 7;
+let players = [];
+let scores  = {};
+let history = [];
+let roundNum = 1;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('mrx_v2') || '{}');
+    players  = s.players  || [];
+    history  = s.history  || [];
+    roundNum = s.roundNum || 1;
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('mrx_v2', JSON.stringify({ players, history, roundNum }));
+  } catch(e) {}
+}
+
+// ── Setup ──────────────────────────────────────────
+
+function addPlayer() {
+  const inp = document.getElementById('player-input');
+  const name = inp.value.trim();
+  if (!name || players.includes(name) || players.length >= 6) { inp.focus(); return; }
+  players.push(name);
+  inp.value = '';
+  inp.focus();
+  renderTags();
+  updateStartBtn();
+  saveState();
+}
+
+function removePlayer(name) {
+  players = players.filter(p => p !== name);
+  renderTags();
+  updateStartBtn();
+  saveState();
+}
+
+function renderTags() {
+  const c = document.getElementById('player-tags');
+  c.innerHTML = '';
+  players.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'player-tag';
+    d.innerHTML = `${esc(p)} <span class="remove" onclick="removePlayer('${esc(p)}')" title="Eliminar">×</span>`;
+    c.appendChild(d);
+  });
+}
+
+function updateStartBtn() {
+  document.getElementById('start-btn').disabled = players.length < 2;
+}
+
+function startGame() {
+  if (players.length < 2) return;
+  initScores();
+  buildTable();
+  document.getElementById('setup-panel').style.display = 'none';
+  document.getElementById('score-panel').style.display = '';
+  document.getElementById('round-label').textContent = roundNum;
+  renderTotals();
+}
+
+function backToSetup() {
+  document.getElementById('score-panel').style.display = 'none';
+  document.getElementById('setup-panel').style.display = '';
+  document.getElementById('winner-area').innerHTML = '';
+}
+
+// ── Scoring ────────────────────────────────────────
+
+function initScores() {
+  scores = {};
+  players.forEach(p => { scores[p] = Array(CARDS).fill(''); });
+}
+
+function buildTable() {
+  // Head
+  const head = document.getElementById('thead-row');
+  head.innerHTML = '<th class="th-player">Jugador</th>' +
+    Array.from({length:CARDS},(_,i)=>`<th class="th-card">C${i+1}</th>`).join('') +
+    '<th class="th-total">Total</th>';
+
+  // Body
+  const body = document.getElementById('tbody');
+  body.innerHTML = '';
+  players.forEach(p => {
+    const tr = document.createElement('tr');
+    const cells = Array.from({length:CARDS},(_,i) =>
+      `<td><input type="number" min="-999" max="999" value="" id="c_${idx(p)}_${i}"
+        oninput="onScore('${esc(p)}',${i},this.value)" /></td>`
+    ).join('');
+    tr.innerHTML = `<td class="td-player" title="${esc(p)}">${esc(p)}</td>${cells}<td class="total-val" id="tv_${idx(p)}">—</td>`;
+    body.appendChild(tr);
+  });
+
+  // Foot
+  const foot = document.getElementById('tfoot-row');
+  foot.innerHTML = '<td class="td-player">Total</td>' +
+    Array(CARDS).fill('<td></td>').join('') + '<td></td>';
+}
+
+function idx(p) { return players.indexOf(p); }
+
+function onScore(p, i, v) {
+  scores[p][i] = v === '' ? '' : Number(v);
+  renderTotals();
+}
+
+function getTotal(p) {
+  const vals = scores[p];
+  if (!vals || vals.every(v => v === '')) return null;
+  return vals.reduce((s,v) => s + (v===''?0:Number(v)), 0);
+}
+
+function renderTotals() {
+  const totals = {};
+  let max = -Infinity;
+  players.forEach(p => {
+    const t = getTotal(p);
+    totals[p] = t;
+    if (t !== null && t > max) max = t;
+  });
+
+  players.forEach(p => {
+    const el = document.getElementById(`tv_${idx(p)}`);
+    if (!el) return;
+    const t = totals[p];
+    if (t === null) { el.textContent = '—'; el.className = 'total-val'; return; }
+    el.textContent = t;
+    el.className = 'total-val' + (t === max && max > -Infinity ? ' leader' : t === 0 ? ' zero' : '');
+  });
+
+  renderFlags(totals, max);
+  renderWinner(totals, max);
+}
+
+function renderFlags(totals, max) {
+  const el = document.getElementById('flags');
+  el.innerHTML = '';
+  players.forEach(p => {
+    const t = totals[p];
+    if (t === null) return;
+    const s = document.createElement('span');
+    s.className = 'flag ' + (t === 0 ? 'flag-zero' : t === max && max > 0 ? 'flag-ok' : 'flag-warn');
+    s.textContent = `${p}: ${t === 0 ? '¡Cero!' : t + ' pts'}${t === max && t > 0 ? ' 🏆' : ''}`;
+    el.appendChild(s);
+  });
+}
+
+function renderWinner(totals, max) {
+  const area = document.getElementById('winner-area');
+  if (max === -Infinity || max <= 0) { area.innerHTML = ''; return; }
+  const w = players.filter(p => totals[p] === max);
+  if (!w.length) { area.innerHTML = ''; return; }
+  area.innerHTML = `<div class="winner-banner">${
+    w.length === 1
+      ? `¡${esc(w[0])} lidera con ${max} pts!`
+      : `¡Empate! ${w.map(esc).join(' & ')} — ${max} pts`
+  }</div>`;
+}
+
+function resetScores() {
+  initScores();
+  players.forEach((_,i) => {
+    for (let c=0;c<CARDS;c++) {
+      const el = document.getElementById(`c_${i}_${c}`);
+      if (el) el.value = '';
+    }
+  });
+  renderTotals();
+  document.getElementById('winner-area').innerHTML = '';
+}
+
+// ── Save round ──────────────────────────────────────
+
+function saveRound() {
+  const totals = {};
+  let max = -Infinity;
+  players.forEach(p => {
+    const t = getTotal(p);
+    totals[p] = t;
+    if (t !== null && t > max) max = t;
+  });
+  if (players.every(p => totals[p] === null)) return;
+
+  const w = players.filter(p => totals[p] === max);
+  history.unshift({
+    round: roundNum,
+    date: new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'}),
+    players: [...players],
+    totals: {...totals},
+    winner: w.map(esc).join(' & '),
+    winnerScore: max
+  });
+
+  roundNum++;
+  saveState();
+  resetScores();
+  document.getElementById('round-label').textContent = roundNum;
+  renderHistory();
+}
+
+// ── History ─────────────────────────────────────────
+
+function clearHistory() {
+  if (!confirm('¿Borrar todo el historial?')) return;
+  history = [];
+  roundNum = 1;
+  saveState();
+  renderHistory();
+  document.getElementById('round-label').textContent = roundNum;
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const btn  = document.getElementById('clear-btn');
+  if (!history.length) {
+    list.innerHTML = '<p class="empty-msg">Todavía no hay partidas guardadas.</p>';
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
+  list.innerHTML = '';
+  history.forEach(h => {
+    const d = document.createElement('div');
+    d.className = 'history-item';
+    const scores = h.players.map(p => `${esc(p)}: ${h.totals[p]??'?'}`).join(' · ');
+    d.innerHTML = `<div class="history-winner">Partida ${h.round} — ${h.winner} ganó (${h.winnerScore} pts)</div>
+      <div class="history-meta">${h.date} &mdash; ${scores}</div>`;
+    list.appendChild(d);
+  });
+}
+
+// ── Utils ───────────────────────────────────────────
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ── Init ────────────────────────────────────────────
+
+document.getElementById('player-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addPlayer();
+});
+
+loadState();
+renderTags();
+updateStartBtn();
+renderHistory();
+
+if (players.length >= 2) {
+  // Restore to score screen if mid-game
+  initScores();
+  buildTable();
+  document.getElementById('setup-panel').style.display = 'none';
+  document.getElementById('score-panel').style.display = '';
+  document.getElementById('round-label').textContent = roundNum;
+  renderTotals();
+}
+</script>
+</body>
+</html>
